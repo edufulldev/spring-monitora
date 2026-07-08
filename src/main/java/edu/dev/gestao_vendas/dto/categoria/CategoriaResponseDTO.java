@@ -1,0 +1,40 @@
+package edu.dev.gestao_vendas.dto.categoria;
+
+import edu.dev.gestao_vendas.entity.Categoria;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+
+@ApiModel("categoria retorno DTO")
+public class CategoriaResponseDTO {
+
+    @ApiModelProperty(value = "Código")
+    private Long codigo;
+
+    @ApiModelProperty(value = "Nome")
+    private String nome;
+
+    public CategoriaResponseDTO(Long codigo, String nome) {
+        this.codigo = codigo;
+        this.nome = nome;
+    }
+
+    public static CategoriaResponseDTO converterParaCategoriaDTO(Categoria categoria) {
+        return new CategoriaResponseDTO(categoria.getCodigo(), categoria.getNome());
+    }
+
+    public Long getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(Long codigo) {
+        this.codigo = codigo;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+}
